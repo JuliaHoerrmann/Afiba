@@ -1,0 +1,76 @@
+
+
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc} % set input encoding (not needed with XeLaTeX)
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx, color}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{amsthm}
+\usepackage{url}
+%\usepackage{showkeys}
+\usepackage[draft]{fixme}
+
+\usepackage{enumerate}
+
+\author{Julia Hörrmann}
+\title{An App for Insight into Blind Angles (Afiba)}
+
+\begin{document}
+\maketitle
+\section{Introduction}
+
+In the project Afiba - an App for Insight into Blind Angles we plan to develop a smartphone app which can be connected with two or more cameras attached to a truck and allow the driver to get insight into blind angles. The showing of a particular camera view on screen may be automatically activated by recognition of blinking activities. We also model the camera view fields in a 3D model.  
+
+\section{The Problem}
+In Germany there occur yearly about 3200 crashs of trucks caused by blind angles, about 140 lead to heavy accidents with about 30 to 70 people dying \cite{Malczyk2019}. Since 2024 turning assistents are mandatory for newer vehicles but for older ones there is no duty to use them. We plan to offer an opensource app which can be connected with several cameras to offer better insight into blind angles and to support existing solutions. We hope to contribute to a better understanding of the problem by also modelling the problem in 3D. 
+We plan to cooperate with the school project \cite{RausAusDemTotenWinkel}.
+
+
+
+\section{The 3D model}
+\subsection{Calculation of Camera angle}
+We use the 3D model of a truck of the type MAN TGX \cite{tonielpro520_2010} and model the camera view field by a cone with rectangular base in the 3D software Blender \cite{Blender2025}. 
+E.g. a quadratic camera viewfield with a viewing angle of 138,67$^\circ$ is modelled by a cone with a height of $8m$ with a quadratic base of side length $30m$ and a viewing angle of $163.9^\circ$ by a cone with height of $3m$ and the same quadratic base see Figure \ref{fig:SeitenKameras_Diagonalwinkel}. The figure already illustrates that a small viewing angle cannot cover the area very close to the truck where a cyclist or pedestrian may be located.
+
+\begin{figure}[th!]
+	\centering
+		\includegraphics[height=8cm]{./Bilder/SeitenKameras_Diagonalwinkel138Grad.png}
+		\includegraphics[height=8cm]{./Bilder/SeitenKameras_Diagonalwinkel163Grad.png}
+	\caption{Truck with two cameras with viewing angles of $138.67^\circ$ respectively $163.9^\circ$ in a 3D model in the software Blender. }
+	\label{fig:SeitenKameras_Diagonalwinkel}
+\end{figure}
+
+\section{Camera selection}
+A camera with a large camera view field may be selected based on tests like \cite{StiftungWarentest2026}.
+\section{Frontend}
+
+The frontend of the app is developed with flutter and dart to offer support for both Android and Apple smartphones \cite{Marburger2025}.
+
+
+
+\section{Backend - a movinet for recognition of blinking}
+The recognition of blinking is planned to be built by transferlearning with a Movinet for video recognition see \cite{Kontradyuk2021}.
+
+
+\bibliographystyle{IEEEtranSA}
+\begin{thebibliography}{100}
+\bibitem{tonielpro520_2010} 2010 Man TGX Rigid Box by tonielpro520 (2025), licensed under Creative Commons Attribution, available at \url{https://sketchfab.com/3d-models/2010-man-tgx-rigid-box-610d6cb8a1194bd4b7312814f2fce80e} .
+\bibitem{Blender2025} Blender, Version 4.4.3 (2025), available at \url{https://www.blender.org/}, licensed unter GNU General Public License (GPL).
+\bibitem{StiftungWarentest2026} Henning Withöft et al.: Überwachungskameras im Test, Stiftung Warentest (2026)
+\url{https://www.test.de/Test-Ueberwachungskameras-5231510-0/?srsltid=AY6E96227eNtCn0Aq4Nh3z5gmn_n19bfvazyyXniDAhROmm5QfHG4Dct}
+\bibitem{Kontradyuk2021} D. Kontradyuk et al.: MoViNets: Mobile Networks for Efficient Video Recognition, Google Research (2021)
+\bibitem{Marburger2025} Marburger, M.,Post, U.: Flutter und Dart: Das umfassende Handbuch für die professionelle App-Entwicklung, Rheinwerk Verlag (2025).
+
+\bibitem{Malczyk2019}
+A. Malczyk: Unfälle schwerer LKW mit Fußgängern und Radfahrern, Unfallforschung kompakt Nr. 94 (2019), Link: https://www.udv.de/resource/blob/79174/3ebf94ad78105c7c032c19684d27858d/94-unfaelle-lkw-fg-rf-data.pdf.
+
+\bibitem{RausAusDemTotenWinkel} R. Müller: Das Schulprojekt Raus aus dem toten Winkel, Roundtable 103 Ammerland (2022) \url{https://www.toter-winkel.de}
+
+%Boney, L., Tewfik, A.H., and Hamdy, K.N., ``Digital
+%Watermarks for Audio Signals," \emph{Proceedings of the Third IEEE
+%International Conference on Multimedia}, pp. 473-480, June 1996
+\end{thebibliography}
+\end{document}
